@@ -2,7 +2,7 @@
 
 ## Current Phase
 
-Initial project foundation.
+Phase 1 auth, session, and RBAC enforcement foundations.
 
 ## Repository Understanding
 
@@ -21,14 +21,14 @@ SRAMS is a modular monolith Next.js application for private K-12 school operatio
 - Structured logger and security headers added.
 - Baseline Drizzle schema added for core SRAMS entities.
 - Docker development workflow added with hot reload and named SQLite volume.
+- Credential login, password hashing, persistent sessions, logout, renewal, and route guards added.
+- First admin user can be seeded through an idempotent database seed command.
+- Target SQLite database migration has been applied locally and `admin@srams.local` is active.
 
 ## Missing Foundations
 
-- Real server-side session creation, validation, renewal, and revocation.
-- Password hashing and credential verification.
+- Seed data for school years and grade levels.
 - Database migrations generated and applied.
-- Seed data for roles, school years, grade levels, and first admin user.
-- Full route guards for each role route group.
 - Domain write actions for registration, enrollment, assessment, payment posting, invoice sending, and grade submission.
 - Integration tests and e2e tests for protected workflows.
 - Gmail integration implementation.
@@ -44,7 +44,15 @@ SRAMS is a modular monolith Next.js application for private K-12 school operatio
 - Unit tests for RBAC, validation, and grade calculation.
 - Project roadmap and status docs.
 - Development Dockerfile, compose setup, Docker ignore rules, and Docker usage docs.
+- Phase 1 auth schema migration for persistent sessions and login attempts.
+- Scrypt password hashing and credential verification.
+- Opaque httpOnly session cookie with server-side session validation and renewal.
+- Login/logout server actions with audit persistence for login, logout, and failed login bursts.
+- Next.js proxy route guards for protected role paths.
+- Server guard helpers for route and action-level authorization.
+- Idempotent first admin seed command using `FIRST_ADMIN_EMAIL` and `FIRST_ADMIN_PASSWORD`.
+- Local target database migrated and first admin user seeded.
 
 ## Next Recommended Build Step
 
-Implement authentication and session foundations before building operational dashboards or workflow screens.
+Add school year and grade level seed data, then expand protected role-specific routes only after their domain queries and workflows exist.

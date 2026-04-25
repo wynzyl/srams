@@ -11,6 +11,7 @@
   --accent-soft: #dcefe4;
   --border: #dccfc1;
   --warning: #9a5b00;
+  --danger: #9f1d1d;
 }
 
 @theme inline {
@@ -24,6 +25,7 @@
   --color-accent-soft: var(--accent-soft);
   --color-border: var(--border);
   --color-warning: var(--warning);
+  --color-danger: var(--danger);
 }
 
 * {

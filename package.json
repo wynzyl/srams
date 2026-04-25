@@ -14,8 +14,10 @@
     "test:e2e": "playwright test",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
+    "db:seed:first-admin": "node scripts/seed-first-admin.mjs",
     "db:studio": "drizzle-kit studio",
-    "docker:dev": "docker compose up",
+    "docker:dev": "docker compose up --watch",
+    "docker:dev:no-watch": "docker compose up",
     "docker:dev:build": "docker compose build",
     "docker:down": "docker compose down"
   },

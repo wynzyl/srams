@@ -6,7 +6,14 @@
       "idx": 0,
       "version": "6",
       "when": 1777102730140,
-      "tag": "0000_glorious_the_fury",
+      "tag": "0000_initial_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1777104541907,
+      "tag": "0001_add_auth_sessions",
       "breakpoints": true
     }
   ]

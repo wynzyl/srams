@@ -33,6 +33,42 @@ export const users = sqliteTable(
   ],
 );
 
+export const sessions = sqliteTable(
+  "sessions",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id),
+    tokenHash: text("token_hash").notNull(),
+    roleSnapshot: text("role_snapshot").notNull(),
+    expiresAt: integer("expires_at", { mode: "timestamp" }).notNull(),
+    lastRenewedAt: integer("last_renewed_at", { mode: "timestamp" }).notNull(),
+    revokedAt: integer("revoked_at", { mode: "timestamp" }),
+    createdAt: integer("created_at", { mode: "timestamp" }).notNull(),
+  },
+  (table) => [
+    uniqueIndex("sessions_token_hash_unique").on(table.tokenHash),
+    index("sessions_user_idx").on(table.userId),
+    index("sessions_expires_at_idx").on(table.expiresAt),
+  ],
+);
+
+export const loginAttempts = sqliteTable(
+  "login_attempts",
+  {
+    id: text("id").primaryKey(),
+    email: text("email").notNull(),
+    successful: integer("successful", { mode: "boolean" }).notNull(),
+    actorId: text("actor_id").references(() => users.id),
+    createdAt: integer("created_at", { mode: "timestamp" }).notNull(),
+  },
+  (table) => [
+    index("login_attempts_email_idx").on(table.email),
+    index("login_attempts_created_at_idx").on(table.createdAt),
+  ],
+);
+
 export const schoolYears = sqliteTable(
   "school_years",
   {
@@ -368,5 +404,7 @@ export const enrollmentRelations = relations(enrollments, ({ one }) => ({
 
 export type User = InferSelectModel<typeof users>;
 export type NewUser = InferInsertModel<typeof users>;
+export type Session = InferSelectModel<typeof sessions>;
+export type NewSession = InferInsertModel<typeof sessions>;
 export type Student = InferSelectModel<typeof students>;
 export type NewStudent = InferInsertModel<typeof students>;

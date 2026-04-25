@@ -12,16 +12,17 @@ Status: in progress
 
 ## Phase 1 - Auth, Session, And RBAC Enforcement
 
-Status: not started
+Status: in progress
 
-- Implement credential login.
-- Hash passwords with a modern password hashing approach.
-- Create secure, httpOnly server-side session cookies.
-- Add session renewal and logout.
-- Enforce route guards by role.
-- Add action-level permission helpers.
-- Add audit events for login, logout, failed login bursts, and role changes.
-- Add unit and security tests for permission behavior.
+- Implement credential login. (done)
+- Hash passwords with a modern password hashing approach. (done)
+- Create secure, httpOnly server-side session cookies. (done)
+- Add session renewal and logout. (done)
+- Enforce route guards by role. (done)
+- Add action-level permission helpers. (done)
+- Add audit events for login, logout, failed login bursts, and role changes. (partial: auth events done)
+- Add unit and security tests for permission behavior. (in progress)
+- Add first admin seed path. (done)
 
 ## Phase 2 - Student Registration And Enrollment
 

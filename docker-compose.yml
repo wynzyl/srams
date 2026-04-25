@@ -18,9 +18,68 @@ services:
       STRIPE_WEBHOOK_SECRET: ""
       WATCHPACK_POLLING: "true"
     volumes:
-      - .:/app
       - /app/node_modules
       - srams-data:/app/data
+    develop:
+      watch:
+        - action: sync
+          path: ./actions
+          target: /app/actions
+          initial_sync: true
+        - action: sync
+          path: ./app
+          target: /app/app
+          initial_sync: true
+        - action: sync
+          path: ./components
+          target: /app/components
+          initial_sync: true
+        - action: sync
+          path: ./docs
+          target: /app/docs
+          initial_sync: true
+        - action: sync
+          path: ./hooks
+          target: /app/hooks
+          initial_sync: true
+        - action: sync
+          path: ./lib
+          target: /app/lib
+          initial_sync: true
+        - action: sync
+          path: ./scripts
+          target: /app/scripts
+          initial_sync: true
+        - action: sync
+          path: ./tests
+          target: /app/tests
+          initial_sync: true
+        - action: sync
+          path: ./drizzle
+          target: /app/drizzle
+          initial_sync: true
+        - action: sync
+          path: ./next.config.ts
+          target: /app/next.config.ts
+          initial_sync: true
+        - action: sync
+          path: ./tsconfig.json
+          target: /app/tsconfig.json
+          initial_sync: true
+        - action: sync
+          path: ./postcss.config.mjs
+          target: /app/postcss.config.mjs
+          initial_sync: true
+        - action: sync
+          path: ./eslint.config.mjs
+          target: /app/eslint.config.mjs
+          initial_sync: true
+        - action: rebuild
+          path: ./package.json
+        - action: rebuild
+          path: ./package-lock.json
+        - action: rebuild
+          path: ./Dockerfile.dev
 
 volumes:
   srams-data:
