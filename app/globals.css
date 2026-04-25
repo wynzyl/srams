@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8f5f1;
+  --foreground: #231816;
+  --panel: #fffdf9;
+  --panel-muted: #efe8df;
+  --primary: #7f1d1d;
+  --primary-strong: #5f1515;
+  --accent: #17633a;
+  --accent-soft: #dcefe4;
+  --border: #dccfc1;
+  --warning: #9a5b00;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-panel: var(--panel);
+  --color-panel-muted: var(--panel-muted);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-border: var(--border);
+  --color-warning: var(--warning);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    linear-gradient(135deg, rgb(127 29 29 / 0.08), transparent 34rem),
+    linear-gradient(315deg, rgb(23 99 58 / 0.08), transparent 30rem),
+    var(--background);
+  color: var(--foreground);
+  font-family:
+    "Aptos",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
